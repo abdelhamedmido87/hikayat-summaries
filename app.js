@@ -58,7 +58,7 @@ function fmtDur(s){ if(!s) return ''; s=Math.round(s); return `${Math.floor(s/60
 function renderNew(){
   const box = document.getElementById('newRow');
   if (!box) return;
-  const withAudio = state.books.filter(b => b.audio && b.paragraphs?.length);
+  const withAudio = state.books.filter(b => b.audio && (b.ready || b.paragraphs?.length));
   const latest = withAudio.filter(isNew).slice(-6).reverse();
   const sec = document.getElementById('newSection');
   if (!latest.length) { if (sec) sec.hidden = true; return; }
@@ -110,7 +110,7 @@ function renderMyList(){
 }
 
 function cardHTML(b, i){
-  const ready = !!b.paragraphs?.length;
+  const ready = !!(b.ready || b.paragraphs?.length);
   const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
   const off = localStorage.getItem('dl:' + b.id) ? '<span class="badge off">محفوظ</span>' : '';
   const badge = (b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '') + off;

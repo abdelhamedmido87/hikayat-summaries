@@ -117,7 +117,7 @@ function renderSeriesStrip(all){
   const box = document.getElementById('seriesStrip');
   if (!box) return;
   if (!book.series) { box.innerHTML = ''; return; }
-  const parts = all.filter(b => b.series === book.series && b.paragraphs && b.paragraphs.length)
+  const parts = all.filter(b => b.series === book.series && (b.ready || (b.paragraphs && b.paragraphs.length)))
                    .sort((a,b) => (a.part||0) - (b.part||0));
   if (parts.length < 2) { box.innerHTML = ''; return; }
   const links = parts.map(p => p.id === book.id
@@ -132,6 +132,11 @@ async function load() {
   const data = await r.json();
   book = data.books.find(b => b.id === id);
   if (!book) { $('#main').innerHTML = '<p class="empty" style="padding:60px 0">الرواية مش موجودة. <a href="index.html">رجوع للمكتبة</a></p>'; return; }
+  // نص الرواية في ملف لوحده عشان الصفحة متحمّلش كل الكتب
+  try {
+    const tr = await fetch(`data/book/${encodeURIComponent(id)}.json`, { cache: 'no-cache' });
+    if (tr.ok) { const full = await tr.json(); book = Object.assign({}, book, full); }
+  } catch (e) {}
   document.title = `${book.title} — حكايات المنارة`;
   $('#crumb').textContent = book.title;
   $('#cover').src = book.cover; $('#cover').alt = `غلاف ${book.title}`;
