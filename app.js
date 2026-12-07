@@ -174,7 +174,18 @@ window.addEventListener('scroll', () => {
   $('#readbar').style.width = (p * 100) + '%';
 }, { passive: true });
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  const hadCtl = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadCtl || reloaded) return; reloaded = true; location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    reg.update().catch(() => {});
+    setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+}
 load();
 // لو الجريد فضل فاضي بعد تحميل الصفحة (سباق مع الـservice worker)، جرّب تاني مرة واحدة
 window.addEventListener('load', () => setTimeout(() => {

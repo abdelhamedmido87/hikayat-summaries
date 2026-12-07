@@ -1,4 +1,4 @@
-const V = 'hikayat-v25';
+const V = 'hikayat-v26';
 const SHELL = ['./', './index.html', './book.html', './app.css', './app.js', './book.js', './manifest.webmanifest',
   './data/books.json', './sources.html', './about.html', './img/designer.webp', './fonts/cairo-400.woff2', './fonts/amiri-700.woff2',
   './icons/icon-192.png', './icons/icon-512.png'];
@@ -31,11 +31,11 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req)));
     return;
   }
-  // navigations: cache-first, then cached index as last resort
+  // navigations: network-first عشان أي تحديث في الصفحات يظهر فورًا، والكاش للطوارئ بس
   if (req.mode === 'navigate') {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+    e.respondWith(fetch(req).then(r => {
       const cp = r.clone(); caches.open(V).then(c => c.put(req, cp)); return r;
-    }).catch(() => caches.match('./index.html'))));
+    }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html'))));
     return;
   }
   // everything else: cache-first, refresh in background

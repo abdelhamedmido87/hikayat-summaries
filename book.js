@@ -255,5 +255,16 @@ function togglePlay() {
   if (audio.paused) { audio.play().catch(() => {}); $('#picon').innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'; $('#pbtn').setAttribute('aria-label', 'إيقاف مؤقت'); }
   else { audio.pause(); $('#picon').innerHTML = '<path d="M8 5v14l11-7z"/>'; $('#pbtn').setAttribute('aria-label', 'تشغيل'); }
 }
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  const hadCtl = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadCtl || reloaded) return; reloaded = true; location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    reg.update().catch(() => {});
+    setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+}
 load();
