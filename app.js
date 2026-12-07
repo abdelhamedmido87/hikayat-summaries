@@ -1,7 +1,7 @@
 /* library page */
 const $ = (s, r = document) => r.querySelector(s);
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const state = { books: [], q: '', cat: 'الكل' };
+const state = { books: [], q: '', cat: 'الكل', list: 'favs' };
 
 function themeInit() {
   const saved = localStorage.getItem('theme');
@@ -27,6 +27,7 @@ async function load() {
     state.books = data.books;
     renderChips(data.categories);
     renderNew();
+    renderMyList();
     render();
   } catch (e) {
     grid.innerHTML = '<p class="empty">مش قادر أحمّل المكتبة. اتأكد من الاتصال وجرّب تاني.</p>';
@@ -58,11 +59,13 @@ function renderNew(){
   const box = document.getElementById('newRow');
   if (!box) return;
   const withAudio = state.books.filter(b => b.audio && b.paragraphs?.length);
-  const latest = withAudio.slice(-3).reverse();
-  if (!latest.length) { box.parentElement.hidden = true; return; }
+  const latest = withAudio.filter(isNew).slice(-6).reverse();
+  const sec = document.getElementById('newSection');
+  if (!latest.length) { if (sec) sec.hidden = true; return; }
+  if (sec) sec.hidden = false;
   box.innerHTML = latest.map(b => `
     <a class="new-card" href="${encodeURIComponent(b.id)}.html">
-      <img src="${b.cover}" alt="" width="56" height="75" loading="lazy">
+      <img src="${b.cover}" alt="" width="56" height="75" loading="lazy" decoding="async">
       <div>
         <strong>${b.title}</strong>
         <span>${b.author}</span>
@@ -71,29 +74,90 @@ function renderNew(){
     </a>`).join('');
 }
 
-function render() {
-  const grid = $('#grid');
-  const list = state.books.filter(matches);
-  $('#count').textContent = list.length ? `${ar(list.length)} رواية` : '';
-  if (!list.length) { grid.innerHTML = '<p class="empty">مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>'; return; }
-  grid.innerHTML = list.map(b => {
-    const ready = !!b.paragraphs?.length;
-    const off = localStorage.getItem('dl:' + b.id) ? '<span class="badge off">محفوظ</span>' : '';
-    const badge = (b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '<span class="badge soon">قريبًا</span>') + off;
-    const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
-    const inner = `
-      <div class="cover">${b.cover ? `<img src="${b.cover1024 || b.cover}" alt="غلاف ${b.title}" loading="lazy" width="300" height="400">` : ''}${badge}</div>
+/* ---------- المفضلة + هسمعها بعدين ---------- */
+const NEW_MS = 7 * 864e5;
+function isNew(b){ return b.added && (Date.now() - new Date(b.added + 'T00:00:00').getTime()) < NEW_MS; }
+const getSet = k => new Set(JSON.parse(localStorage.getItem(k) || '[]'));
+function toggleMark(k, id){
+  const s = getSet(k); s.has(id) ? s.delete(id) : s.add(id);
+  localStorage.setItem(k, JSON.stringify([...s]));
+  render(); renderMyList();
+}
+function renderMyList(){
+  const sec = document.getElementById('mySection');
+  if (!sec) return;
+  const favs = getSet('favs'), laters = getSet('laters');
+  const ids = state.list === 'laters' ? [...laters] : [...favs];
+  const items = ids.map(id => state.books.find(b => b.id === id)).filter(Boolean);
+  if (!favs.size && !laters.size) { sec.hidden = true; return; }
+  sec.hidden = false;
+  document.querySelectorAll('#mySection .chip').forEach(c => {
+    const n = c.dataset.list === 'laters' ? laters.size : favs.size;
+    c.setAttribute('aria-pressed', c.dataset.list === state.list ? 'true' : 'false');
+    c.textContent = (c.dataset.list === 'laters' ? 'هسمعها بعدين' : 'المفضلة') + (n ? ` (${ar(n)})` : '');
+  });
+  const row = document.getElementById('myRow');
+  if (!items.length) { row.innerHTML = '<p class="empty" style="padding:8px 0;font-size:14px">مفيش حاجة هنا لسه — دوس ♡ أو 🕗 على أي رواية.</p>'; return; }
+  row.innerHTML = items.map(b => `
+    <a class="new-card" href="${encodeURIComponent(b.id)}.html">
+      <img src="${b.cover}" alt="" width="56" height="75" loading="lazy" decoding="async">
+      <div>
+        <strong>${b.title}</strong>
+        <span>${b.author}</span>
+        <em>${b.category}${b.audioSecs ? ' · ' + ar(fmtDur(b.audioSecs)) : ''}</em>
+      </div>
+    </a>`).join('');
+}
+
+function cardHTML(b){
+  const ready = !!b.paragraphs?.length;
+  const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
+  const off = localStorage.getItem('dl:' + b.id) ? '<span class="badge off">محفوظ</span>' : '';
+  const badge = (b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '') + off;
+  const nw = isNew(b) ? '<span class="badge new">جديد</span>' : '';
+  const f = getSet('favs').has(b.id), l = getSet('laters').has(b.id);
+  return `<div class="card" data-id="${b.id}">
+      <a class="cover" href="${href}" tabindex="-1" aria-hidden="true">
+        ${b.cover ? `<img src="${b.cover1024 || b.cover}" alt="" loading="lazy" decoding="async" width="300" height="450">` : ''}
+        ${nw}${badge}
+      </a>
       <div class="body">
-        <h3>${b.title}</h3>
+        <h3><a href="${href}">${b.title}</a></h3>
         <span class="author">${b.author}</span>
         <div class="meta">
           ${b.category ? `<span class="gchip">${b.category}</span>` : ''}
           ${b.audioSecs ? `<span class="dur">♪ ${ar(fmtDur(b.audioSecs))}</span>` : ''}
         </div>
-      </div>`;
-    return ready ? `<a class="card" href="${href}">${inner}</a>` : `<div class="card soon" aria-disabled="true">${inner}</div>`;
-  }).join('');
+        <div class="acts">
+          <button class="act${f ? ' on' : ''}" data-act="fav" aria-pressed="${f}" aria-label="المفضلة" title="المفضلة">${f ? '♥' : '♡'}</button>
+          <button class="act${l ? ' on' : ''}" data-act="later" aria-pressed="${l}" aria-label="هسمعها بعدين" title="هسمعها بعدين">🕗</button>
+        </div>
+      </div>
+    </div>`;
 }
+
+function render() {
+  const grid = $('#grid');
+  const list = state.books.filter(matches);
+  const fresh = state.books.filter(isNew).length;
+  $('#count').textContent = list.length ? `${ar(list.length)} رواية` : '';
+  document.title = `حكايات المنارة — ${ar(state.books.length)} رواية${fresh ? ` · ${ar(fresh)} جديد` : ''}`;
+  if (!list.length) { grid.innerHTML = '<p class="empty">مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>'; return; }
+  grid.innerHTML = list.map(cardHTML).join('');
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.act');
+  if (!btn) return;
+  e.preventDefault(); e.stopPropagation();
+  const card = btn.closest('.card'); if (!card) return;
+  toggleMark(btn.dataset.act === 'fav' ? 'favs' : 'laters', card.dataset.id);
+});
+document.addEventListener('click', e => {
+  const chip = e.target.closest('#mySection .chip');
+  if (!chip) return;
+  state.list = chip.dataset.list; renderMyList();
+});
 
 $('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
 $('#themeBtn').addEventListener('click', themeToggle);

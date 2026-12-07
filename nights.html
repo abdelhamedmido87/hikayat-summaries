@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="app.css?v=28">
+<link rel="stylesheet" href="app.css?v=30">
 <link rel="canonical" href="https://abdelhamedmido87.github.io/hikayat-summaries/nights.html">
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="حكايات المنارة">
@@ -91,6 +91,13 @@
       </div>
       <p class="note" id="pnote"></p>
     </div>
+    <div class="resume-bar" id="resumeBar" hidden>
+      <span id="resumeText"></span>
+      <span class="resume-acts">
+        <button class="btn small" id="resumeGo" type="button">كمّل من هنا</button>
+        <button class="btn ghost small" id="resumeReset" type="button">من الأول</button>
+      </span>
+    </div>
     <p class="note warn" id="audioPending" hidden>الصوت لسه بيتسجل — النص كامل تحت تقدر تقرا منه دلوقتي.</p>
   </div>
 
@@ -105,6 +112,6 @@
 
 <audio id="audio" preload="metadata" playsinline></audio>
 <script>window.BOOK_ID="nights";</script>
-<script src="book.js?v=22"></script>
+<script src="book.js?v=23"></script>
 </body>
 </html>

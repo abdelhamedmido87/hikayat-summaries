@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ملخصات المنارة">
-<link rel="stylesheet" href="app.css?v=28">
+<link rel="stylesheet" href="app.css?v=30">
 </head>
 <body>
 <div class="readbar" id="readbar"></div>
@@ -54,6 +54,16 @@
     <h2>الجديد</h2>
     <div class="new-row" id="newRow"></div>
   </section>
+  <section class="new-section" id="mySection" hidden>
+    <div class="my-head">
+      <h2>قائمتك</h2>
+      <div class="mytabs">
+        <button class="chip" type="button" data-list="favs" aria-pressed="true">المفضلة</button>
+        <button class="chip" type="button" data-list="laters" aria-pressed="false">هسمعها بعدين</button>
+      </div>
+    </div>
+    <div class="new-row" id="myRow"></div>
+  </section>
   <section class="grid" id="grid" aria-live="polite"></section>
 </main>
 
@@ -63,6 +73,6 @@
     <span><a href="about.html">عن المصمم</a> · <a href="sources.html">المصادر والحقوق</a></span>
   </div>
 </footer>
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>

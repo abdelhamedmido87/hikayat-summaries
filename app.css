@@ -169,3 +169,23 @@ button{font-family:inherit;cursor:pointer}
 
 .badge.off{background:rgba(120,200,140,.16);color:#8fd6a4;border:1px solid rgba(120,200,140,.35)}
 .offline-bar{position:sticky;top:0;z-index:60;background:#7a5b12;color:#fff6dc;text-align:center;font-size:13px;padding:8px 12px}
+
+/* ---------- favorites / listen-later / new badge ---------- */
+.card .cover{display:block}
+.card .badge.new{right:auto;left:10px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1405;border-color:transparent}
+.card .acts{display:flex;gap:8px;margin-top:10px}
+.act{width:36px;height:34px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--muted);
+  font-size:15px;display:grid;place-items:center;line-height:1;transition:.18s}
+.act:hover{border-color:var(--line);color:var(--text)}
+.act.on{color:var(--gold);border-color:rgba(227,176,75,.5);background:rgba(227,176,75,.12)}
+.my-head{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.my-head h2{margin:0}
+.mytabs{display:flex;gap:8px}
+.mytabs .chip{padding:6px 13px;font-size:13px}
+
+/* resume bar */
+.resume-bar{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:14px;
+  padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(227,176,75,.07);font-size:14px}
+.resume-bar #resumeText{color:var(--gold);font-weight:700}
+.resume-acts{display:flex;gap:8px}
+.btn.small{padding:8px 14px;font-size:13.5px;border-radius:12px}

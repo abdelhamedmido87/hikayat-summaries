@@ -11,17 +11,66 @@ const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.round(s); const m 
   document.documentElement.dataset.theme = t;
   const b = $('#themeBtn'); b.textContent = t === 'dark' ? '🌙' : '☀️';
 })();
+function roundRect(x, a, b, w, h, r){
+  x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r);
+  x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath();
+}
+function wrapText(x, text, cx, cy, maxW, lh){
+  const words = String(text).split(' ');
+  let line = '', y = cy;
+  for (const w of words){
+    const t = line ? line + ' ' + w : w;
+    if (x.measureText(t).width > maxW && line){ x.fillText(line, cx, y); line = w; y += lh; }
+    else line = t;
+  }
+  if (line) x.fillText(line, cx, y);
+  return y;
+}
+async function shareCard(){
+  if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch(e){} }
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#0a1019'); g.addColorStop(1, '#16233a');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const rg = x.createRadialGradient(W*0.85, 40, 40, W*0.85, 40, W);
+  rg.addColorStop(0, 'rgba(227,176,75,.30)'); rg.addColorStop(1, 'rgba(227,176,75,0)');
+  x.fillStyle = rg; x.fillRect(0, 0, W, H*0.7);
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = book.cover; });
+  const cw = 600, ch = cw * 1.5, cx = (W - cw) / 2, cy = 96;
+  x.save();
+  x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 46; x.shadowOffsetY = 20;
+  x.fillStyle = '#000'; roundRect(x, cx, cy, cw, ch, 26); x.fill();
+  x.restore();
+  x.save(); roundRect(x, cx, cy, cw, ch, 26); x.clip(); x.drawImage(img, cx, cy, cw, ch); x.restore();
+  x.direction = 'rtl'; x.textAlign = 'center';
+  x.fillStyle = '#f4efe6'; x.font = 'bold 62px Cairo, system-ui, sans-serif';
+  const ty = wrapText(x, book.title, W/2, cy + ch + 96, W - 150, 76);
+  x.fillStyle = '#9fb0c9'; x.font = '36px Cairo, system-ui, sans-serif';
+  x.fillText(book.author, W/2, ty + 66);
+  x.fillStyle = '#e3b04b'; x.font = 'bold 34px Cairo, system-ui, sans-serif';
+  x.fillText('حكايات المنارة · ملخص صوتي', W/2, H - 96);
+  x.fillStyle = '#9fb0c9'; x.font = '26px Cairo, system-ui, sans-serif';
+  x.fillText('abdelhamedmido87.github.io/hikayat-summaries', W/2, H - 54);
+  return new Promise(res => c.toBlob(b => res(b ? new File([b], book.id + '-share.png', { type: 'image/png' }) : null), 'image/png'));
+}
 function wireShare(){
   const b = document.getElementById('shareBtn');
   if (!b) return;
   b.addEventListener('click', async () => {
     const url = location.href;
-    const data = { title: document.title, text: 'ملخص صوتي من حكايات المنارة', url };
+    const text = book ? `ملخص صوتي لرواية ${book.title} — ${book.author}` : 'ملخص صوتي من حكايات المنارة';
+    const label = document.getElementById('shareLabel');
     try {
-      if (navigator.share) { await navigator.share(data); return; }
+      const file = await shareCard().catch(() => null);
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: document.title, text, url });
+        return;
+      }
+      if (navigator.share) { await navigator.share({ title: document.title, text, url }); return; }
       await navigator.clipboard.writeText(url);
-      const l = document.getElementById('shareLabel'); const t = l.textContent;
-      l.textContent = 'اتنسخ اللينك ✓'; setTimeout(() => l.textContent = t, 1800);
+      if (label) { const t = label.textContent; label.textContent = 'اتنسخ اللينك ✓'; setTimeout(() => label.textContent = t, 1800); }
     } catch (e) {}
   });
 }
@@ -60,6 +109,15 @@ async function load() {
   $('#lede').textContent = book.lede;
   $('#textHint').textContent = book.textNote || '';
   $('#summary').innerHTML = (book.paragraphs || []).map(p => p.startsWith('## ') ? `<h3>${p.slice(3)}</h3>` : `<p>${p}</p>`).join('');
+  const idx = data.books.findIndex(x => x.id === book.id);
+  const next = data.books[idx + 1];
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (next && next.audio && !saveData) {
+    setTimeout(() => {
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'audio';
+      l.href = next.audio; document.head.appendChild(l);
+    }, 2500);
+  }
   $('#credits').innerHTML = `<b>المصادر والحقوق:</b> ${book.credits || ''} — <a href="sources.html">كل المصادر</a> · <a href="about.html">عن المصمم</a>`;
   setupAudio();
 }
@@ -85,6 +143,25 @@ async function setupAudio() {
   if (book.audioSecs) $('#tdur').textContent = fmt(book.audioSecs);
   dl.disabled = false;
 
+  /* استكمال من آخر موضع */
+  const posKey = 'pos:' + book.id;
+  const readPos = () => { const v = parseFloat(localStorage.getItem(posKey) || '0'); return isFinite(v) ? v : 0; };
+  const bar = $('#resumeBar'), rtext = $('#resumeText');
+  let resumed = false, lastSave = 0;
+  const showResume = () => {
+    const p = readPos(), d = audio.duration || 0;
+    if (bar) { if (p > 20 && d && p < d - 15) { bar.hidden = false; if (rtext) rtext.textContent = `واقف عند ${fmt(p)}`; } else bar.hidden = true; }
+  };
+  audio.addEventListener('loadedmetadata', showResume);
+  if ($('#resumeGo')) $('#resumeGo').addEventListener('click', () => { audio.currentTime = readPos(); if (bar) bar.hidden = true; audio.play().catch(() => {}); });
+  if ($('#resumeReset')) $('#resumeReset').addEventListener('click', () => { localStorage.removeItem(posKey); audio.currentTime = 0; if (bar) bar.hidden = true; });
+  audio.addEventListener('timeupdate', () => {
+    const t = Date.now();
+    if (t - lastSave > 4000) { lastSave = t; if (audio.currentTime > 5) localStorage.setItem(posKey, String(Math.floor(audio.currentTime))); }
+  });
+  audio.addEventListener('ended', () => localStorage.removeItem(posKey));
+  window.addEventListener('pagehide', () => { if (audio.currentTime > 5) localStorage.setItem(posKey, String(Math.floor(audio.currentTime))); });
+
   const markKey = 'dl:' + book.id;
   const saved = await cacheHas(book.audio);
   if (saved) { localStorage.setItem(markKey, '1'); $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on'); }
@@ -106,7 +183,12 @@ async function setupAudio() {
     } catch (e) { $('#dlLabel').textContent = 'التحميل فشل — جرّب تاني'; }
   });
 
-  btn.addEventListener('click', () => { audio.play().catch(() => {}); $('#player').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  btn.addEventListener('click', () => {
+    const p = readPos();
+    if (!resumed && p > 20 && audio.currentTime < 5 && p < (audio.duration || 1e9) - 15) { audio.currentTime = p; resumed = true; if (bar) bar.hidden = true; }
+    audio.play().catch(() => {});
+    $('#player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   $('#pbtn').addEventListener('click', togglePlay);
 
   const fill = $('#fill'), knob = $('#knob'), buf = $('#buf'), seek = $('#seek');
