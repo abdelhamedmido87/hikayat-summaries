@@ -88,7 +88,7 @@ function render() {
         <span class="author">${b.author}</span>
         <div class="meta">
           ${b.category ? `<span class="gchip">${b.category}</span>` : ''}
-          ${b.audioSecs ? `<span class="dur">♪ ${ar(fmtS(b.audioSecs))}</span>` : ''}
+          ${b.audioSecs ? `<span class="dur">♪ ${ar(fmtDur(b.audioSecs))}</span>` : ''}
         </div>
       </div>`;
     return ready ? `<a class="card" href="${href}">${inner}</a>` : `<div class="card soon" aria-disabled="true">${inner}</div>`;
