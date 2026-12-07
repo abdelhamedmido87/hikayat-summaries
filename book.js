@@ -60,7 +60,7 @@ async function load() {
   $('#lede').textContent = book.lede;
   $('#textHint').textContent = book.textNote || '';
   $('#summary').innerHTML = (book.paragraphs || []).map(p => p.startsWith('## ') ? `<h3>${p.slice(3)}</h3>` : `<p>${p}</p>`).join('');
-  $('#credits').innerHTML = `<b>المصادر والحقوق:</b> ${book.credits || ''} — <a href="sources.html">كل المصادر</a>`;
+  $('#credits').innerHTML = `<b>المصادر والحقوق:</b> ${book.credits || ''} — <a href="sources.html">كل المصادر</a> · <a href="about.html">عن المصمم</a>`;
   setupAudio();
 }
 
