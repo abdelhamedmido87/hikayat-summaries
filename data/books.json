@@ -73,7 +73,8 @@
    "added": "2026-11-25",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "karamazov",
@@ -133,7 +134,8 @@
    "added": "2026-11-25",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "anna",
@@ -197,7 +199,8 @@
    "added": "2026-11-25",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "frankenstein",
@@ -258,7 +261,8 @@
    "added": "2026-11-25",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "sherlock",
@@ -322,7 +326,8 @@
    "added": "2026-11-25",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "dracula",
@@ -379,7 +384,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "treasure",
@@ -438,7 +444,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "timemachine",
@@ -496,7 +503,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Penumbra"
   },
   {
    "id": "kalila",
@@ -552,7 +560,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "janeeyre",
@@ -610,7 +619,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Plaint"
   },
   {
    "id": "montecristo",
@@ -672,7 +682,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "hayy",
@@ -733,7 +744,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "twocities",
@@ -788,7 +800,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "jekyll",
@@ -844,7 +857,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "morgue",
@@ -901,7 +915,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "miserables",
@@ -927,7 +942,7 @@
     "وفيكتور هوغو بيعرض عليك سؤال في اللحظة دي: إيه اللي يغير إنسان؟ العقاب ولا الرحمة؟",
     "## المطران ميريل",
     "قبل ما نكمل، لازم نقف مع المطران شوية. هو راجل عنده بيت كبير، وبيصرف معظم فلوسه على الفقرا، وبيبات يسيب بابه مفتوح، لأنه مؤمن إن اللي محتاج مش هيخبط. ولما جان فالجان يسرق منه، والبوليس يجيبه، المطران ميقولش «حرامي»، يقول «أنا اللي إديته». والحكاية دي مش تفصيلة صغيرة في الرواية، دي الفكرة الأساسية بتاعة هوغو: إن الرحمة بتحول الإنسان، وإن العقوبة بتقفله.",
-    "والشمعدانين اللي اداهم له، بيفضلوا معاه للآخر، وبيبقوا رمز لكل حاجة.",
+    "فبعد ما كان سجين هربان بقى عمدة محبوب. بس الماضي بيرجع في صورة جافير اللي ما بيعترفش بفرصة ثانية. والشمعدانين اللي اداهم له، بيفضلوا معاه للآخر، وبيبقوا رمز لكل حاجة.",
     "## مدينة تانية، إنسان تاني",
     "بعد سنين، مدينة مونتبوي سور مير، فيها مصنع كبير، وصاحبه راجل اسمه مادلين، غني، ومحبوب، وبيساعد الناس، ومحدش عارف هو جاي منين. ومادلين ده هو جان فالجان، بفلوس الشمعدانين، وباسم جديد، وبحياة جديدة. لكنه مش قادر يرتاح، لأن فيه بوليس بيراقبه. اسمه جافير، راجل بيعيش على القانون، وبيعترف بواحد بس: العدالة اللي في الورق.",
     "وجافير هو أكتر شخصية مأساوية في الكتاب، لأنه بيعمل الصح زي ما هو فهمه، وده اللي بيكسره بعدين.",
@@ -957,14 +972,15 @@
     "## سطر أخير",
     "«البؤساء» طويلة، وفيها صفحات عن تاريخ باريس ومعارك قديمة، ولو حسيت إنها بطيئة، عدّي الجزء ده وكمّل. لأن القصة اللي جواه، عن راجل حاول يبقى أحسن، تستاهل."
    ],
-   "wordCount": 1011,
+   "wordCount": 1030,
    "readMinutes": 8,
    "textNote": "ملخص مكتوب بأيدينا، حوالي 8 دقايق قراية، من غير حرق للنهاية.",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي.",
    "added": "2026-11-25",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "warpeace",
@@ -1023,7 +1039,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "aroundworld",
@@ -1080,7 +1097,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "hunchback",
@@ -1137,7 +1155,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Lost Time"
   },
   {
    "id": "oliver",
@@ -1196,7 +1215,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Lamentation"
   },
   {
    "id": "pride",
@@ -1254,7 +1274,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Plaint"
   },
   {
    "id": "dorian",
@@ -1311,7 +1332,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Penumbra"
   },
   {
    "id": "baskerville",
@@ -1368,7 +1390,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Ossuary 5 - Rest"
   },
   {
    "id": "wuthering",
@@ -1424,7 +1447,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Plaint"
   },
   {
    "id": "sindbad",
@@ -1479,7 +1503,8 @@
    "readMinutes": 7,
    "textNote": "ملخص مكتوب بأيدينا، حوالي 7 دقايق قراية، من غير حرق للنهاية.",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي.",
-   "added": "2026-12-07"
+   "added": "2026-12-07",
+   "music": "Mystery Bazaar"
   },
   {
    "id": "aladdin",
@@ -1535,7 +1560,8 @@
    "readMinutes": 7,
    "textNote": "ملخص مكتوب بأيدينا، حوالي 7 دقايق قراية، من غير حرق للنهاية.",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي.",
-   "added": "2026-12-07"
+   "added": "2026-12-07",
+   "music": "Mystery Bazaar"
   },
   {
    "id": "alibaba",
@@ -1594,7 +1620,8 @@
    "readMinutes": 8,
    "textNote": "ملخص مكتوب بأيدينا، حوالي 8 دقايق قراية، من غير حرق للنهاية.",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي.",
-   "added": "2026-12-07"
+   "added": "2026-12-07",
+   "music": "Mystery Bazaar"
   },
   {
    "id": "phantom",
@@ -1653,7 +1680,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Ossuary 5 - Rest"
   },
   {
    "id": "quixote",
@@ -1712,7 +1740,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": "Ibn Al-Noor"
   },
   {
    "id": "leagues",
@@ -1770,7 +1799,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   },
   {
    "id": "nights",
@@ -1827,7 +1857,8 @@
    "added": "2026-12-07",
    "series": null,
    "seriesTitle": null,
-   "part": null
+   "part": null,
+   "music": null
   }
  ]
 }
