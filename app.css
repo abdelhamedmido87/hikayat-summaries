@@ -42,7 +42,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* hero */
 .hero{padding:34px 0 10px}
-.hero h1{font-family:'Cairo',sans-serif;font-size:clamp(28px,5.6vw,42px);line-height:1.4;margin:0 0 8px;font-weight:800;letter-spacing:.2px}
+.hero h1{font-family:'Cairo',sans-serif;font-size:clamp(21px,5.1vw,34px);line-height:1.4;margin:0 0 8px;font-weight:800;letter-spacing:.2px}
 .hero h1 span{color:var(--gold)}
 .hero p{color:var(--muted);margin:0 0 22px;max-width:56ch;font-size:16px}
 .search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
