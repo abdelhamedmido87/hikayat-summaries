@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حكايات المنارة — ملخصات الروايات الصوتية</title>
+<meta name="description" content="ملخصات صوتية للروايات المشهورة بالعربي. كل رواية في عشر دقايق: تسمعها والشاشة مقفولة، وتحمّلها وتسمعها من غير نت.">
+<meta name="theme-color" content="#0a1019">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ملخصات المنارة">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="readbar" id="readbar"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="حكايات المنارة">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cf7d"/><stop offset="1" stop-color="#e3b04b"/></linearGradient></defs>
+        <path d="M32 4 56 16v6L32 10 8 22v-6z" fill="url(#g1)" opacity=".35"/>
+        <path d="M26 18h12l-2 6h-8z" fill="url(#g1)"/>
+        <path d="M27 26h10l3 26H24z" fill="#f4efe6" opacity=".92"/>
+        <path d="M25.4 36h13.2l.9 8H24.5z" fill="#e3b04b"/>
+        <rect x="22" y="52" width="20" height="4" rx="2" fill="url(#g1)"/>
+        <path d="M10 60c4-3 8-3 12 0 4-3 8-3 12 0 4-3 8-3 12 0" stroke="#e3b04b" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <span>حكايات المنارة<small>ملخصات الروايات</small></span>
+    </a>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>روايات كاملة في <span>عشر دقايق</span></h1>
+    <p>ملخص صوتي لكل رواية مشهورة، بالعربي وبالمصري المبسط. تسمعها والشاشة مقفولة، وتحمّلها وتسمعها من غير نت.</p>
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="دوّر على رواية أو كاتب…" autocomplete="off" aria-label="بحث">
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="تصنيفات"></div>
+  </section>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>حكايات المنارة — ملخصات مكتوبة بأيدينا لروايات ملك عام.</span>
+    <span><a href="sources.html">المصادر والحقوق</a></span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

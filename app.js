@@ -1,0 +1,83 @@
+/* library page */
+const $ = (s, r = document) => r.querySelector(s);
+const state = { books: [], q: '', cat: 'الكل' };
+
+function themeInit() {
+  const saved = localStorage.getItem('theme');
+  const sys = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  const t = saved || sys;
+  document.documentElement.dataset.theme = t;
+  const btn = $('#themeBtn');
+  if (btn) { btn.textContent = t === 'dark' ? '🌙' : '☀️'; btn.setAttribute('aria-label', t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'); }
+}
+function themeToggle() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+  themeInit();
+}
+themeInit();
+
+async function load() {
+  const grid = $('#grid');
+  try {
+    const r = await fetch('data/books.json', { cache: 'no-cache' });
+    const data = await r.json();
+    state.books = data.books;
+    renderChips(data.categories);
+    render();
+  } catch (e) {
+    grid.innerHTML = '<p class="empty">مش قادر أحمّل المكتبة. اتأكد من الاتصال وجرّب تاني.</p>';
+  }
+}
+
+function renderChips(cats) {
+  const box = $('#chips');
+  box.innerHTML = '';
+  ['الكل', ...cats].forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = c; b.type = 'button';
+    b.setAttribute('aria-pressed', c === state.cat ? 'true' : 'false');
+    b.onclick = () => { state.cat = c; [...box.children].forEach(x => x.setAttribute('aria-pressed', x.textContent === c ? 'true' : 'false')); render(); };
+    box.appendChild(b);
+  });
+}
+
+function matches(b) {
+  if (state.cat !== 'الكل' && b.category !== state.cat) return false;
+  const q = state.q.trim();
+  if (!q) return true;
+  const hay = [b.title, b.author, b.category, b.keywords || '', b.lede || ''].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+function render() {
+  const grid = $('#grid');
+  const list = state.books.filter(matches);
+  $('#count').textContent = list.length ? `${list.length} رواية` : '';
+  if (!list.length) { grid.innerHTML = '<p class="empty">مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>'; return; }
+  grid.innerHTML = list.map(b => {
+    const ready = !!b.paragraphs?.length;
+    const badge = b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '<span class="badge soon">قريبًا</span>';
+    const href = ready ? `book.html?id=${encodeURIComponent(b.id)}` : '';
+    const inner = `
+      <div class="cover">${b.cover ? `<img src="${b.cover}" alt="غلاف ${b.title}" loading="lazy" width="300" height="400">` : ''}${badge}</div>
+      <div class="body">
+        <h3>${b.title}</h3>
+        <span class="author">${b.author}</span>
+        <span class="meta">${ready ? `<b>${b.readMinutes} د</b> قراية` : 'لسه بيتكتب'}</span>
+      </div>`;
+    return ready ? `<a class="card" href="${href}">${inner}</a>` : `<div class="card soon" aria-disabled="true">${inner}</div>`;
+  }).join('');
+}
+
+$('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('#themeBtn').addEventListener('click', themeToggle);
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  $('#readbar').style.width = (p * 100) + '%';
+}, { passive: true });
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+load();
