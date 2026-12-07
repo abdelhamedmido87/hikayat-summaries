@@ -86,7 +86,10 @@ function render() {
       <div class="body">
         <h3>${b.title}</h3>
         <span class="author">${b.author}</span>
-        <span class="meta">${ready ? `<b>${ar(b.readMinutes)} دقايق</b> قراية` : 'لسه بيتكتب'}</span>
+        <div class="meta">
+          ${b.category ? `<span class="gchip">${b.category}</span>` : ''}
+          ${b.audioSecs ? `<span class="dur">♪ ${ar(fmtS(b.audioSecs))}</span>` : ''}
+        </div>
       </div>`;
     return ready ? `<a class="card" href="${href}">${inner}</a>` : `<div class="card soon" aria-disabled="true">${inner}</div>`;
   }).join('');
