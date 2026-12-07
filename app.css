@@ -157,3 +157,5 @@ button{font-family:inherit;cursor:pointer}
 @media (max-width:400px){
   .book-top{grid-template-columns:110px 1fr}
 }
+
+@media (max-width:430px){.hero h1{font-size:22px;line-height:1.45}}
