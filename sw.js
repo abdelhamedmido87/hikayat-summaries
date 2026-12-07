@@ -1,6 +1,6 @@
-const V = 'hikayat-v23';
+const V = 'hikayat-v24';
 const SHELL = ['./', './index.html', './book.html', './app.css', './app.js', './book.js', './manifest.webmanifest',
-  './data/books.json', './sources.html', './about.html', './fonts/cairo-400.woff2', './fonts/amiri-700.woff2',
+  './data/books.json', './sources.html', './about.html', './img/designer.webp', './fonts/cairo-400.woff2', './fonts/amiri-700.woff2',
   './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
