@@ -78,7 +78,8 @@ function render() {
   if (!list.length) { grid.innerHTML = '<p class="empty">مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>'; return; }
   grid.innerHTML = list.map(b => {
     const ready = !!b.paragraphs?.length;
-    const badge = b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '<span class="badge soon">قريبًا</span>';
+    const off = localStorage.getItem('dl:' + b.id) ? '<span class="badge off">محفوظ</span>' : '';
+    const badge = (b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '<span class="badge soon">قريبًا</span>') + off;
     const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
     const inner = `
       <div class="cover">${b.cover ? `<img src="${b.cover1024 || b.cover}" alt="غلاف ${b.title}" loading="lazy" width="300" height="400">` : ''}${badge}</div>
@@ -101,3 +102,18 @@ window.addEventListener('scroll', () => {
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load();
+
+// offline banner
+function paintOffline() {
+  let bar = document.getElementById('offlineBar');
+  if (navigator.onLine) { if (bar) bar.remove(); return; }
+  if (bar) return;
+  bar = document.createElement('div');
+  bar.id = 'offlineBar';
+  bar.className = 'offline-bar';
+  bar.textContent = 'إنت أوفلاين — الروايات اللي حمّلتها شغالة عادي';
+  document.body.prepend(bar);
+}
+window.addEventListener('online', paintOffline);
+window.addEventListener('offline', paintOffline);
+paintOffline();

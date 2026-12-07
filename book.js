@@ -85,18 +85,24 @@ async function setupAudio() {
   if (book.audioSecs) $('#tdur').textContent = fmt(book.audioSecs);
   dl.disabled = false;
 
+  const markKey = 'dl:' + book.id;
   const saved = await cacheHas(book.audio);
-  if (saved) { $('#dlLabel').textContent = 'متاح من غير نت ✓'; dl.classList.add('on'); }
+  if (saved) { localStorage.setItem(markKey, '1'); $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on'); }
 
   dl.addEventListener('click', async () => {
-    if (await cacheHas(book.audio)) { $('#dlLabel').textContent = 'متاح من غير نت ✓'; return; }
+    if (await cacheHas(book.audio)) { $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on'); return; }
     $('#dlLabel').textContent = 'بيتحمّل…';
     try {
       const res = await fetch(book.audio);
       if (!res.ok) throw new Error('fail');
       const c = await caches.open(AUDIO_CACHE);
       await c.put(book.audio, res.clone());
-      $('#dlLabel').textContent = 'متاح من غير نت ✓'; dl.classList.add('on');
+      const pages = await caches.open('pages-v1');
+      for (const u of [location.pathname, book.cover]) {
+        try { const r = await fetch(u); if (r.ok) await pages.put(u, r.clone()); } catch (e) {}
+      }
+      localStorage.setItem(markKey, '1');
+      $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on');
     } catch (e) { $('#dlLabel').textContent = 'التحميل فشل — جرّب تاني'; }
   });
 

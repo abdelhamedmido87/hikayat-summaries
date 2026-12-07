@@ -162,3 +162,6 @@ button{font-family:inherit;cursor:pointer}
 
 .apk-btn{display:block;text-align:center;text-decoration:none;background:var(--surface);border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:15px;padding:13px 16px;border-radius:14px;margin:14px 0 10px}
 .apk-btn:active{transform:scale(.99)}
+
+.badge.off{background:rgba(120,200,140,.16);color:#8fd6a4;border:1px solid rgba(120,200,140,.35)}
+.offline-bar{position:sticky;top:0;z-index:60;background:#7a5b12;color:#fff6dc;text-align:center;font-size:13px;padding:8px 12px}
