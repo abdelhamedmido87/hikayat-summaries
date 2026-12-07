@@ -37,13 +37,26 @@ async function shareCard(){
   const rg = x.createRadialGradient(W*0.85, 40, 40, W*0.85, 40, W);
   rg.addColorStop(0, 'rgba(227,176,75,.30)'); rg.addColorStop(1, 'rgba(227,176,75,0)');
   x.fillStyle = rg; x.fillRect(0, 0, W, H*0.7);
-  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = book.cover; });
+  let img = null;
+  try {
+    img = await new Promise((res, rej) => { const i = new Image(); const to = setTimeout(() => rej(new Error('cover timeout')), 4000); i.onload = () => { clearTimeout(to); res(i); }; i.onerror = e => { clearTimeout(to); rej(e); }; i.src = book.cover; });
+  } catch (e) { img = null; }
   const cw = 600, ch = cw * 1.5, cx = (W - cw) / 2, cy = 96;
   x.save();
   x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 46; x.shadowOffsetY = 20;
   x.fillStyle = '#000'; roundRect(x, cx, cy, cw, ch, 26); x.fill();
   x.restore();
-  x.save(); roundRect(x, cx, cy, cw, ch, 26); x.clip(); x.drawImage(img, cx, cy, cw, ch); x.restore();
+  x.save(); roundRect(x, cx, cy, cw, ch, 26); x.clip();
+  if (img) { x.drawImage(img, cx, cy, cw, ch); }
+  else {
+    const fg = x.createLinearGradient(cx, cy, cx + cw, cy + ch);
+    fg.addColorStop(0, '#16233a'); fg.addColorStop(1, '#0a1019');
+    x.fillStyle = fg; x.fillRect(cx, cy, cw, ch);
+    x.fillStyle = 'rgba(227,176,75,.85)'; x.textAlign = 'center';
+    x.font = 'bold 190px Cairo, system-ui, sans-serif';
+    x.fillText(String(book.title || '?').trim().charAt(0), cx + cw/2, cy + ch/2 + 66);
+  }
+  x.restore();
   x.direction = 'rtl'; x.textAlign = 'center';
   x.fillStyle = '#f4efe6'; x.font = 'bold 62px Cairo, system-ui, sans-serif';
   const ty = wrapText(x, book.title, W/2, cy + ch + 96, W - 150, 76);
@@ -63,7 +76,7 @@ function wireShare(){
     const text = book ? `ملخص صوتي لرواية ${book.title} — ${book.author}` : 'ملخص صوتي من حكايات المنارة';
     const label = document.getElementById('shareLabel');
     try {
-      const file = await shareCard().catch(() => null);
+      const file = await Promise.race([shareCard().catch(() => null), new Promise(r => setTimeout(() => r(null), 5000))]);
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: document.title, text, url });
         return;
