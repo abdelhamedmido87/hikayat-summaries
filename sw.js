@@ -1,4 +1,4 @@
-const V = 'hikayat-v1';
+const V = 'hikayat-v2';
 const SHELL = ['./', './index.html', './book.html', './app.css', './app.js', './book.js', './manifest.webmanifest',
   './data/books.json', './sources.html', './fonts/cairo-400.woff2', './fonts/amiri-700.woff2',
   './icons/icon-192.png', './icons/icon-512.png'];
@@ -21,6 +21,12 @@ self.addEventListener('fetch', e => {
   }
   // data: network-first, fall back to cache
   if (url.pathname.endsWith('/data/books.json')) {
+    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put(req, cp)); return r; })
+      .catch(() => caches.match(req)));
+    return;
+  }
+  // css/js: network-first so updates land immediately
+  if (url.pathname.endsWith('.css') || url.pathname.endsWith('.js')) {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put(req, cp)); return r; })
       .catch(() => caches.match(req)));
     return;
