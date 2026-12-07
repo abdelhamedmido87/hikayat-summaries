@@ -133,6 +133,7 @@ function cardHTML(b, i){
         <span class="author">${b.author}</span>
         <div class="meta">
           ${b.category ? `<span class="gchip">${b.category}</span>` : ''}
+          ${b.series && b.part ? `<span class="gchip ser">${b.seriesTitle || 'سلسلة'} · ${ar(b.part)}</span>` : ''}
           ${b.audioSecs ? `<span class="dur">♪ ${ar(fmtDur(b.audioSecs))}</span>` : ''}
         </div>
         <div class="acts">

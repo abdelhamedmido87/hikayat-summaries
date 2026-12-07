@@ -196,3 +196,11 @@ button{font-family:inherit;cursor:pointer}
 .card .cover img{opacity:0;transition:opacity .35s ease}
 .card .cover img.ld{opacity:1}
 .new-card img{background:var(--surface2)}
+
+/* series */
+.card .gchip.ser{color:var(--gold-2);border-color:rgba(246,207,125,.35);background:rgba(246,207,125,.08)}
+.series-strip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:2px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(227,176,75,.06)}
+.series-strip .sname{color:var(--gold);font-size:13px;font-weight:800}
+.series-strip .sparts{display:flex;gap:6px;flex-wrap:wrap}
+.series-strip .sp{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.series-strip .sp.on{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1405;border-color:transparent;font-weight:800}

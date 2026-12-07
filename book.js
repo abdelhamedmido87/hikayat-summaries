@@ -97,6 +97,22 @@ window.addEventListener('scroll', () => {
 const AUDIO_CACHE = 'audio-v1';
 let book = null, audio = null, sleepTimer = null;
 
+
+const ORD_AR = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+const partLabel = n => 'الجزء ' + (ORD_AR[(n||1)-1] || ('رقم ' + n));
+function renderSeriesStrip(all){
+  const box = document.getElementById('seriesStrip');
+  if (!box) return;
+  if (!book.series) { box.innerHTML = ''; return; }
+  const parts = all.filter(b => b.series === book.series && b.paragraphs && b.paragraphs.length)
+                   .sort((a,b) => (a.part||0) - (b.part||0));
+  if (parts.length < 2) { box.innerHTML = ''; return; }
+  const links = parts.map(p => p.id === book.id
+    ? `<span class="sp on">${partLabel(p.part)}</span>`
+    : `<a class="sp" href="${encodeURIComponent(p.id)}.html">${partLabel(p.part)}</a>`).join('');
+  box.innerHTML = `<div class="series-strip"><a class="sname" href="series/${encodeURIComponent(book.series)}.html">سلسلة: ${book.seriesTitle || book.series}</a><div class="sparts">${links}</div></div>`;
+}
+
 async function load() {
   const id = window.BOOK_ID || new URLSearchParams(location.search).get('id');
   const r = await fetch('data/books.json', { cache: 'no-cache' });
@@ -115,6 +131,7 @@ async function load() {
   $('#lede').textContent = book.lede;
   $('#textHint').textContent = book.textNote || '';
   $('#summary').innerHTML = (book.paragraphs || []).map(p => p.startsWith('## ') ? `<h3>${p.slice(3)}</h3>` : `<p>${p}</p>`).join('');
+  renderSeriesStrip(data.books);
   const idx = data.books.findIndex(x => x.id === book.id);
   const next = data.books[idx + 1];
   const saveData = navigator.connection && navigator.connection.saveData;
