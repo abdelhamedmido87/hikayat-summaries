@@ -14,6 +14,8 @@
    "author": "فيودور دوستويفسكي",
    "authorYears": "١٨٢١ – ١٨٨١",
    "category": "روسي",
+   "audio": "audio/S01.mp3",
+   "audioSecs": 558,
    "lede": "طالب فقير في بطرسبورغ عنده فكرة إن فيه ناس فوق القانون. الرواية مش عن مين قتل، هي عن اللي بيحصل جوه الإنسان بعدها.",
    "keywords": "دوستويفسكي جريمة قتل ذنب ضمير روسيا فقر محقق سونيا",
    "cover": "covers/crime.jpg",
@@ -59,7 +61,6 @@
    ],
    "wordCount": 1081,
    "readMinutes": 8,
-   "audio": null,
    "textNote": "ملخص مكتوب بأيدينا، حوالي 8 دقايق قراية، من غير حرق للنهاية.",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -113,6 +114,7 @@
    "wordCount": 1024,
    "readMinutes": 8,
    "audio": null,
+   "audioSecs": null,
    "textNote": "ملخص مكتوب بأيدينا، حوالي 8 دقايق قراية، من غير حرق للنهاية.",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -169,6 +171,7 @@
    "wordCount": 1025,
    "readMinutes": 8,
    "audio": null,
+   "audioSecs": null,
    "textNote": "ملخص مكتوب بأيدينا، حوالي 8 دقايق قراية، من غير حرق للنهاية.",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -185,6 +188,7 @@
    "wordCount": 0,
    "readMinutes": null,
    "audio": null,
+   "audioSecs": null,
    "textNote": "",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -201,6 +205,7 @@
    "wordCount": 0,
    "readMinutes": null,
    "audio": null,
+   "audioSecs": null,
    "textNote": "",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -217,6 +222,7 @@
    "wordCount": 0,
    "readMinutes": null,
    "audio": null,
+   "audioSecs": null,
    "textNote": "",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -233,6 +239,7 @@
    "wordCount": 0,
    "readMinutes": null,
    "audio": null,
+   "audioSecs": null,
    "textNote": "",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -249,6 +256,7 @@
    "wordCount": 0,
    "readMinutes": null,
    "audio": null,
+   "audioSecs": null,
    "textNote": "",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -265,6 +273,7 @@
    "wordCount": 0,
    "readMinutes": null,
    "audio": null,
+   "audioSecs": null,
    "textNote": "",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   },
@@ -281,6 +290,7 @@
    "wordCount": 0,
    "readMinutes": null,
    "audio": null,
+   "audioSecs": null,
    "textNote": "",
    "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي."
   }

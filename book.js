@@ -38,7 +38,10 @@ async function load() {
   $('#cover').src = book.cover; $('#cover').alt = `غلاف ${book.title}`;
   $('#title').textContent = book.title;
   $('#by').textContent = `${book.author} — ${book.authorYears}`;
-  $('#tags').innerHTML = [`<span class="tag">${book.category}</span>`, `<span class="tag">${ar(book.readMinutes)} دقايق قراية</span>`, `<span class="tag">ملك عام</span>`].join('');
+  const tags = [`<span class="tag">${book.category}</span>`];
+  if (book.audio && book.audioSecs) tags.push(`<span class="tag">${ar(fmt(book.audioSecs))} استماع</span>`);
+  tags.push(`<span class="tag">${ar(book.readMinutes)} دقايق قراية</span>`, `<span class="tag">ملك عام</span>`);
+  $('#tags').innerHTML = tags.join('');
   $('#lede').textContent = book.lede;
   $('#textHint').textContent = book.textNote || '';
   $('#summary').innerHTML = (book.paragraphs || []).map(p => p.startsWith('## ') ? `<h3>${p.slice(3)}</h3>` : `<p>${p}</p>`).join('');
@@ -63,7 +66,8 @@ async function setupAudio() {
   audio.src = book.audio;
   $('#player').hidden = false;
   $('#pname').textContent = book.title;
-  $('#psub').textContent = 'ملخص صوتي — حكايات المنارة';
+  $('#psub').textContent = book.audioSecs ? `ملخص صوتي · ${ar(fmt(book.audioSecs))} — حكايات المنارة` : 'ملخص صوتي — حكايات المنارة';
+  if (book.audioSecs) $('#tdur').textContent = fmt(book.audioSecs);
   dl.disabled = false;
 
   const saved = await cacheHas(book.audio);

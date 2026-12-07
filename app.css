@@ -58,6 +58,7 @@ button{font-family:inherit;cursor:pointer}
 .chip:hover{color:var(--text);border-color:var(--line)}
 .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent;color:#1b1405;box-shadow:0 6px 18px rgba(227,176,75,.25)}
 
+.install-hint{color:var(--muted);font-size:13px;line-height:1.9;margin:14px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:14px;background:rgba(227,176,75,.05)}
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px;padding:26px 0 60px}
 .card{position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;
