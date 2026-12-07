@@ -53,7 +53,7 @@ async function shareCard(){
   x.fillText('حكايات المنارة · ملخص صوتي', W/2, H - 96);
   x.fillStyle = '#9fb0c9'; x.font = '26px Cairo, system-ui, sans-serif';
   x.fillText('abdelhamedmido87.github.io/hikayat-summaries', W/2, H - 54);
-  return new Promise(res => c.toBlob(b => res(b ? new File([b], book.id + '-share.png', { type: 'image/png' }) : null), 'image/png'));
+  return new Promise(res => c.toBlob(b => res(b ? new File([b], book.id + '-share.jpg', { type: 'image/jpeg' }) : null), 'image/jpeg', 0.9));
 }
 function wireShare(){
   const b = document.getElementById('shareBtn');
