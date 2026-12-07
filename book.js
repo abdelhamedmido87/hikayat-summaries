@@ -1,5 +1,6 @@
 /* book page + player */
 const $ = (s, r = document) => r.querySelector(s);
+const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const fmt = s => { if (!isFinite(s) || s < 0) s = 0; const m = Math.floor(s / 60), x = Math.floor(s % 60); return `${m}:${String(x).padStart(2, '0')}`; };
 
 /* theme */
@@ -37,7 +38,7 @@ async function load() {
   $('#cover').src = book.cover; $('#cover').alt = `غلاف ${book.title}`;
   $('#title').textContent = book.title;
   $('#by').textContent = `${book.author} — ${book.authorYears}`;
-  $('#tags').innerHTML = [`<span class="tag">${book.category}</span>`, `<span class="tag">${book.readMinutes} دقايق قراية</span>`, `<span class="tag">ملك عام</span>`].join('');
+  $('#tags').innerHTML = [`<span class="tag">${book.category}</span>`, `<span class="tag">${ar(book.readMinutes)} دقايق قراية</span>`, `<span class="tag">ملك عام</span>`].join('');
   $('#lede').textContent = book.lede;
   $('#textHint').textContent = book.textNote || '';
   $('#summary').innerHTML = (book.paragraphs || []).map(p => p.startsWith('## ') ? `<h3>${p.slice(3)}</h3>` : `<p>${p}</p>`).join('');
@@ -56,7 +57,6 @@ async function setupAudio() {
   if (!book.audio) {
     btn.disabled = true; $('#playLabel').textContent = 'الصوت بيتسجل';
     pending.hidden = false;
-    $('#text').scrollIntoView({ block: 'start' });
     return;
   }
   audio = $('#audio');

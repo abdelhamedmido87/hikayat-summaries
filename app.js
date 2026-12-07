@@ -1,5 +1,6 @@
 /* library page */
 const $ = (s, r = document) => r.querySelector(s);
+const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const state = { books: [], q: '', cat: 'الكل' };
 
 function themeInit() {
@@ -54,7 +55,7 @@ function matches(b) {
 function render() {
   const grid = $('#grid');
   const list = state.books.filter(matches);
-  $('#count').textContent = list.length ? `${list.length} رواية` : '';
+  $('#count').textContent = list.length ? `${ar(list.length)} رواية` : '';
   if (!list.length) { grid.innerHTML = '<p class="empty">مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>'; return; }
   grid.innerHTML = list.map(b => {
     const ready = !!b.paragraphs?.length;
@@ -65,7 +66,7 @@ function render() {
       <div class="body">
         <h3>${b.title}</h3>
         <span class="author">${b.author}</span>
-        <span class="meta">${ready ? `<b>${b.readMinutes} د</b> قراية` : 'لسه بيتكتب'}</span>
+        <span class="meta">${ready ? `<b>${ar(b.readMinutes)} د</b> قراية` : 'لسه بيتكتب'}</span>
       </div>`;
     return ready ? `<a class="card" href="${href}">${inner}</a>` : `<div class="card soon" aria-disabled="true">${inner}</div>`;
   }).join('');

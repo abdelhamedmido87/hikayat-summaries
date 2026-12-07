@@ -65,7 +65,7 @@ button{font-family:inherit;cursor:pointer}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line)}
 .card .cover{position:relative;aspect-ratio:3/4;background:var(--surface2);overflow:hidden}
 .card .cover img{width:100%;height:100%;object-fit:cover}
-.card .badge{position:absolute;top:10px;inset-inline-start:10px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+.card .badge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
   background:rgba(10,16,25,.72);color:#f4efe6;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14)}
 .card .badge.soon{background:rgba(10,16,25,.55);color:#cfd8e6}
 .card .badge.live{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1405;border-color:transparent}
