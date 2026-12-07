@@ -69,8 +69,14 @@ function wireShare(){
         return;
       }
       if (navigator.share) { await navigator.share({ title: document.title, text, url }); return; }
-      await navigator.clipboard.writeText(url);
-      if (label) { const t = label.textContent; label.textContent = 'اتنسخ اللينك ✓'; setTimeout(() => label.textContent = t, 1800); }
+      await navigator.clipboard.writeText(url).catch(() => {});
+      if (file) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(file); a.download = file.name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+      if (label) { const t = label.textContent; label.textContent = file ? 'اتنسخ اللينك + الكارت نزل ✓' : 'اتنسخ اللينك ✓'; setTimeout(() => label.textContent = t, 2200); }
     } catch (e) {}
   });
 }
