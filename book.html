@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="app.css?v=8">
 </head>
 <body>
 <div class="readbar" id="readbar"></div>
@@ -53,6 +53,10 @@
             <span id="dlLabel">حمّل الصوت أوفلاين</span>
           </button>
           <a class="btn ghost" href="#text">اقرا النص</a>
+          <button class="btn ghost" id="shareBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+            <span id="shareLabel">شارك الملخص</span>
+          </button>
         </div>
       </div>
     </div>
@@ -92,6 +96,6 @@
 </main>
 
 <audio id="audio" preload="metadata" playsinline></audio>
-<script src="book.js?v=7"></script>
+<script src="book.js?v=8"></script>
 </body>
 </html>

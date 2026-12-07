@@ -26,6 +26,7 @@ async function load() {
     const data = await r.json();
     state.books = data.books;
     renderChips(data.categories);
+    renderNew();
     render();
   } catch (e) {
     grid.innerHTML = '<p class="empty">مش قادر أحمّل المكتبة. اتأكد من الاتصال وجرّب تاني.</p>';
@@ -52,6 +53,24 @@ function matches(b) {
   return q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 
+function fmtDur(s){ if(!s) return ''; s=Math.round(s); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+function renderNew(){
+  const box = document.getElementById('newRow');
+  if (!box) return;
+  const withAudio = state.books.filter(b => b.audio && b.paragraphs?.length);
+  const latest = withAudio.slice(-3).reverse();
+  if (!latest.length) { box.parentElement.hidden = true; return; }
+  box.innerHTML = latest.map(b => `
+    <a class="new-card" href="${encodeURIComponent(b.id)}.html">
+      <img src="${b.cover}" alt="" width="56" height="75" loading="lazy">
+      <div>
+        <strong>${b.title}</strong>
+        <span>${b.author}</span>
+        <em>صوت · ${ar(fmtDur(b.audioSecs))}</em>
+      </div>
+    </a>`).join('');
+}
+
 function render() {
   const grid = $('#grid');
   const list = state.books.filter(matches);
@@ -60,7 +79,7 @@ function render() {
   grid.innerHTML = list.map(b => {
     const ready = !!b.paragraphs?.length;
     const badge = b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '<span class="badge soon">قريبًا</span>';
-    const href = ready ? `book.html?id=${encodeURIComponent(b.id)}` : '';
+    const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
     const inner = `
       <div class="cover">${b.cover ? `<img src="${b.cover}" alt="غلاف ${b.title}" loading="lazy" width="300" height="400">` : ''}${badge}</div>
       <div class="body">

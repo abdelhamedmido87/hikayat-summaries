@@ -59,6 +59,16 @@ button{font-family:inherit;cursor:pointer}
 .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent;color:#1b1405;box-shadow:0 6px 18px rgba(227,176,75,.25)}
 
 .install-hint{color:var(--muted);font-size:13px;line-height:1.9;margin:14px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:14px;background:rgba(227,176,75,.05)}
+.new-section{padding:22px 0 4px}
+.new-section h2{font-family:'Amiri',serif;font-size:24px;margin:0 0 12px;color:var(--gold)}
+.new-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.new-row::-webkit-scrollbar{display:none}
+.new-card{display:flex;gap:12px;align-items:center;flex:none;width:290px;background:var(--surface);border:1px solid var(--line2);border-radius:16px;padding:10px;transition:.2s}
+.new-card:hover{border-color:var(--line);transform:translateY(-2px)}
+.new-card img{width:56px;height:75px;object-fit:cover;border-radius:10px;flex:none}
+.new-card strong{display:block;font-size:15px;line-height:1.5}
+.new-card span{display:block;color:var(--muted);font-size:12px}
+.new-card em{display:inline-block;margin-top:4px;font-style:normal;font-size:11px;font-weight:700;color:var(--gold)}
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px;padding:26px 0 60px}
 .card{position:relative;background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;

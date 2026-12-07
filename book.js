@@ -11,6 +11,21 @@ const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.round(s); const m 
   document.documentElement.dataset.theme = t;
   const b = $('#themeBtn'); b.textContent = t === 'dark' ? '🌙' : '☀️';
 })();
+function wireShare(){
+  const b = document.getElementById('shareBtn');
+  if (!b) return;
+  b.addEventListener('click', async () => {
+    const url = location.href;
+    const data = { title: document.title, text: 'ملخص صوتي من حكايات المنارة', url };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(url);
+      const l = document.getElementById('shareLabel'); const t = l.textContent;
+      l.textContent = 'اتنسخ اللينك ✓'; setTimeout(() => l.textContent = t, 1800);
+    } catch (e) {}
+  });
+}
+wireShare();
 $('#themeBtn').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; localStorage.setItem('theme', next);
@@ -28,7 +43,7 @@ const AUDIO_CACHE = 'audio-v1';
 let book = null, audio = null, sleepTimer = null;
 
 async function load() {
-  const id = new URLSearchParams(location.search).get('id');
+  const id = window.BOOK_ID || new URLSearchParams(location.search).get('id');
   const r = await fetch('data/books.json', { cache: 'no-cache' });
   const data = await r.json();
   book = data.books.find(b => b.id === id);
