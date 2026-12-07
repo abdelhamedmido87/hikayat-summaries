@@ -105,6 +105,10 @@ window.addEventListener('scroll', () => {
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load();
+// لو الجريد فضل فاضي بعد تحميل الصفحة (سباق مع الـservice worker)، جرّب تاني مرة واحدة
+window.addEventListener('load', () => setTimeout(() => {
+  if (!document.querySelector('#grid .card')) load();
+}, 1200));
 
 // offline banner
 function paintOffline() {
