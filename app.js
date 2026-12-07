@@ -81,7 +81,7 @@ function render() {
     const badge = b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '<span class="badge soon">قريبًا</span>';
     const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
     const inner = `
-      <div class="cover">${b.cover ? `<img src="${b.cover}" alt="غلاف ${b.title}" loading="lazy" width="300" height="400">` : ''}${badge}</div>
+      <div class="cover">${b.cover ? `<img src="${b.cover1024 || b.cover}" alt="غلاف ${b.title}" loading="lazy" width="300" height="400">` : ''}${badge}</div>
       <div class="body">
         <h3>${b.title}</h3>
         <span class="author">${b.author}</span>
