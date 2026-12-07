@@ -189,3 +189,10 @@ button{font-family:inherit;cursor:pointer}
 .resume-bar #resumeText{color:var(--gold);font-weight:700}
 .resume-acts{display:flex;gap:8px}
 .btn.small{padding:8px 14px;font-size:13.5px;border-radius:12px}
+
+/* thumbnails: placeholder + fade-in */
+.card .cover{background:linear-gradient(140deg,var(--surface2),var(--surface))}
+.card .cover picture{display:block;width:100%;height:100%}
+.card .cover img{opacity:0;transition:opacity .35s ease}
+.card .cover img.ld{opacity:1}
+.new-card img{background:var(--surface2)}

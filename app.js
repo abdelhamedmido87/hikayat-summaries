@@ -65,7 +65,7 @@ function renderNew(){
   if (sec) sec.hidden = false;
   box.innerHTML = latest.map(b => `
     <a class="new-card" href="${encodeURIComponent(b.id)}.html">
-      <img src="${b.cover}" alt="" width="56" height="75" loading="lazy" decoding="async">
+      <img src="${b.coverThumbJpg || b.cover}" alt="" width="56" height="75" loading="lazy" decoding="async">
       <div>
         <strong>${b.title}</strong>
         <span>${b.author}</span>
@@ -100,7 +100,7 @@ function renderMyList(){
   if (!items.length) { row.innerHTML = '<p class="empty" style="padding:8px 0;font-size:14px">مفيش حاجة هنا لسه — دوس ♡ أو 🕗 على أي رواية.</p>'; return; }
   row.innerHTML = items.map(b => `
     <a class="new-card" href="${encodeURIComponent(b.id)}.html">
-      <img src="${b.cover}" alt="" width="56" height="75" loading="lazy" decoding="async">
+      <img src="${b.coverThumbJpg || b.cover}" alt="" width="56" height="75" loading="lazy" decoding="async">
       <div>
         <strong>${b.title}</strong>
         <span>${b.author}</span>
@@ -109,16 +109,23 @@ function renderMyList(){
     </a>`).join('');
 }
 
-function cardHTML(b){
+function cardHTML(b, i){
   const ready = !!b.paragraphs?.length;
   const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
   const off = localStorage.getItem('dl:' + b.id) ? '<span class="badge off">محفوظ</span>' : '';
   const badge = (b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '') + off;
   const nw = isNew(b) ? '<span class="badge new">جديد</span>' : '';
   const f = getSet('favs').has(b.id), l = getSet('laters').has(b.id);
+  const eager = i < 4;
+  const thumb = b.coverThumb || b.cover1024 || b.cover;
+  const img = b.cover ? `<picture>
+          <source srcset="${thumb}" type="image/webp">
+          <img src="${b.coverThumbJpg || thumb}" alt="" width="400" height="600"
+               loading="${eager ? 'eager' : 'lazy'}" ${eager ? 'fetchpriority="high"' : ''} decoding="async" onload="this.classList.add('ld')">
+        </picture>` : '';
   return `<div class="card" data-id="${b.id}">
       <a class="cover" href="${href}" tabindex="-1" aria-hidden="true">
-        ${b.cover ? `<img src="${b.cover1024 || b.cover}" alt="" loading="lazy" decoding="async" width="300" height="450">` : ''}
+        ${img}
         ${nw}${badge}
       </a>
       <div class="body">
@@ -143,7 +150,7 @@ function render() {
   $('#count').textContent = list.length ? `${ar(list.length)} رواية` : '';
   document.title = `حكايات المنارة — ${ar(state.books.length)} رواية${fresh ? ` · ${ar(fresh)} جديد` : ''}`;
   if (!list.length) { grid.innerHTML = '<p class="empty">مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>'; return; }
-  grid.innerHTML = list.map(cardHTML).join('');
+  grid.innerHTML = list.map((b, i) => cardHTML(b, i)).join('');
 }
 
 document.addEventListener('click', e => {
