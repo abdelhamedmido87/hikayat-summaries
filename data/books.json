@@ -911,6 +911,31 @@
    "part": null,
    "music": "Noble Race",
    "ready": true
+  },
+  {
+   "id": "crusoe",
+   "title": "روبنسون كروزو",
+   "author": "دانيال ديفو",
+   "authorYears": "١٦٦٠ – ١٧٣١",
+   "category": "مغامرات",
+   "audio": "audio/S37.mp3",
+   "audioSecs": 479.3,
+   "lede": "راجل طلع البحر ضد رضا أبوه، فلقى نفسه لوحده على جزيرة، واتعلم يبني حياة من الصفر.",
+   "keywords": "crusoe",
+   "cover": "covers/crusoe.jpg?v=4",
+   "cover1024": "covers/crusoe-1024.jpg?v=4",
+   "coverThumb": "covers/th/crusoe.webp?v=1",
+   "coverThumbJpg": "covers/th/crusoe.jpg?v=1",
+   "wordCount": 976,
+   "readMinutes": 8,
+   "textNote": "ملخص مكتوب بأيدينا، حوالي 8 دقايق قراية، من غير حرق للنهاية.",
+   "credits": "الملخص نص أصلي من كتابة حكايات المنارة. الغلاف تصميم أصلي.",
+   "added": "2026-12-07",
+   "series": null,
+   "seriesTitle": null,
+   "part": null,
+   "music": "Ibn Al-Noor",
+   "ready": true
   }
  ]
 }
