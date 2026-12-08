@@ -218,7 +218,8 @@
    "seriesTitle": null,
    "part": null,
    "music": "Penumbra",
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "kalila",
