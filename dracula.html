@@ -65,6 +65,7 @@
             <span id="dlLabel">حمّل الرواية أوفلاين</span>
           </button>
           <a class="btn ghost" href="#text">اقرا النص</a>
+          <button class="btn" id="ftOpen" hidden>اقرأ الرواية كاملة</button>
           <button class="btn ghost" id="shareBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
             <span id="shareLabel">شارك الملخص</span>
@@ -109,6 +110,18 @@
     <h2>ملخص الرواية</h2>
     <p class="hint" id="textHint"></p>
     <article class="summary" id="summary"></article>
+    <section id="fullReader" hidden style="margin-top:34px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px">
+      <h2 style="font-size:22px;margin:0 0 12px">النص الكامل</h2>
+      <div id="ftTools" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px">
+        <button class="btn ghost" id="ftPrev" type="button">السابق</button>
+        <select id="ftChapters" style="max-width:60%;padding:8px;border-radius:10px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.15)"></select>
+        <button class="btn ghost" id="ftNext" type="button">التالي</button>
+        <button class="btn ghost" id="ftMinus" type="button" aria-label="تصغير الخط">أ−</button>
+        <button class="btn ghost" id="ftPlus" type="button" aria-label="تكبير الخط">أ+</button>
+      </div>
+      <div id="ftBody" style="font-size:20px;line-height:2"></div>
+      <p class="hint" id="ftSource" style="margin-top:22px"></p>
+    </section>
   </div>
 
   <div class="credits" id="credits"></div>
@@ -121,6 +134,6 @@
 
 <audio id="audio" preload="metadata" playsinline></audio>
 <script>window.BOOK_ID="dracula";</script>
-<script src="book.js?v=31"></script>
+<script src="book.js?v=32"></script>
 </body>
 </html>
