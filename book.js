@@ -152,6 +152,8 @@ async function load() {
   $('#textHint').textContent = book.textNote || '';
   $('#summary').innerHTML = (book.paragraphs || []).map(p => p.startsWith('## ') ? `<h3>${p.slice(3)}</h3>` : `<p>${p}</p>`).join('');
   renderSeriesStrip(data.books);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  const live = data.books.filter(b => !b.pub || b.pub <= today);
   const idx = live.findIndex(x => x.id === book.id);
   const next = live[idx + 1];
   const saveData = navigator.connection && navigator.connection.saveData;
