@@ -10,7 +10,7 @@
   "اجتماعي",
   "تاريخي"
  ],
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "books": [
   {
    "id": "crime",
@@ -825,7 +825,8 @@
    "seriesTitle": null,
    "part": null,
    "music": "Penumbra",
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "phantom",
