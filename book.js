@@ -117,7 +117,9 @@ function renderSeriesStrip(all){
   const box = document.getElementById('seriesStrip');
   if (!box) return;
   if (!book.series) { box.innerHTML = ''; return; }
-  const parts = all.filter(b => b.series === book.series && (b.ready || (b.paragraphs && b.paragraphs.length)))
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  const live = all.filter(b => !b.pub || b.pub <= today);
+  const parts = live.filter(b => b.series === book.series && (b.ready || (b.paragraphs && b.paragraphs.length)))
                    .sort((a,b) => (a.part||0) - (b.part||0));
   if (parts.length < 2) { box.innerHTML = ''; return; }
   const links = parts.map(p => p.id === book.id
@@ -150,8 +152,8 @@ async function load() {
   $('#textHint').textContent = book.textNote || '';
   $('#summary').innerHTML = (book.paragraphs || []).map(p => p.startsWith('## ') ? `<h3>${p.slice(3)}</h3>` : `<p>${p}</p>`).join('');
   renderSeriesStrip(data.books);
-  const idx = data.books.findIndex(x => x.id === book.id);
-  const next = data.books[idx + 1];
+  const idx = live.findIndex(x => x.id === book.id);
+  const next = live[idx + 1];
   const saveData = navigator.connection && navigator.connection.saveData;
   if (next && next.audio && !saveData) {
     setTimeout(() => {

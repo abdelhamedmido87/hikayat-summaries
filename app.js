@@ -24,7 +24,8 @@ async function load() {
   try {
     const r = await fetch('data/books.json', { cache: 'no-cache' });
     const data = await r.json();
-    state.books = data.books;
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+    state.books = data.books.filter(b => !b.pub || b.pub <= today);
     renderChips(data.categories);
     renderNew();
     renderMyList();
