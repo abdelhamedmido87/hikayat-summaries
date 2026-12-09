@@ -1169,7 +1169,8 @@
    "seriesTitle": null,
    "part": null,
    "music": "Lost Time",
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "junglebook",
