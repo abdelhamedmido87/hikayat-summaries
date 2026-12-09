@@ -853,7 +853,8 @@
    "seriesTitle": null,
    "part": null,
    "music": "Ossuary 5 - Rest",
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "quixote",
