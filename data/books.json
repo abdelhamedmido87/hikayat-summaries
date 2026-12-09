@@ -646,7 +646,8 @@
    "seriesTitle": null,
    "part": null,
    "music": "Plaint",
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "sindbad",
