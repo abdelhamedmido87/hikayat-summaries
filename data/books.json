@@ -2490,7 +2490,8 @@
    "seriesTitle": null,
    "part": null,
    "music": null,
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "rur",
