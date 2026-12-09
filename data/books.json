@@ -541,7 +541,8 @@
    "seriesTitle": null,
    "part": null,
    "music": "Lamentation",
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "pride",
