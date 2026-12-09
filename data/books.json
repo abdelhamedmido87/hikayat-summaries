@@ -970,7 +970,9 @@
       "seriesTitle": null,
       "part": null,
       "music": "Noble Race",
-      "ready": true
+      "ready": true,
+      "fulltext": true,
+      "updated": "2026-12-09"
     },
     {
       "id": "crusoe",
