@@ -1194,7 +1194,8 @@
    "seriesTitle": null,
    "part": null,
    "music": "Noble Race",
-   "ready": true
+   "ready": true,
+   "fulltext": true
   },
   {
    "id": "hilaliya",
