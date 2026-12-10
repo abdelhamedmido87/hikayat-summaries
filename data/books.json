@@ -1058,7 +1058,9 @@
       "seriesTitle": null,
       "part": null,
       "music": "Ibn Al-Noor",
-      "ready": true
+      "ready": true,
+      "fulltext": true,
+      "updated": "2026-12-10"
     },
     {
       "id": "greatexpectations",
