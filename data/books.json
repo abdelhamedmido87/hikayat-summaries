@@ -92,7 +92,9 @@
       "seriesTitle": null,
       "part": null,
       "music": null,
-      "ready": true
+      "ready": true,
+      "fulltext": true,
+      "updated": "2026-12-10"
     },
     {
       "id": "frankenstein",
