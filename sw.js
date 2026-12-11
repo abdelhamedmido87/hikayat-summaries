@@ -1,4 +1,4 @@
-const V = 'hikayat-v133';
+const V = 'hikayat-v134';
 const SHELL = ['./', './index.html', './book.html', './app.css', './app.js', './book.js', './manifest.webmanifest',
   './data/books.json', './sources.html', './about.html', './img/designer.webp', './fonts/cairo-400.woff2', './fonts/amiri-700.woff2',
   './icons/icon-192.png', './icons/icon-512.png'];
