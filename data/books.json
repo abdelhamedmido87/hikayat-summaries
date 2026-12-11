@@ -446,6 +446,7 @@
       "seriesTitle": null,
       "part": null,
       "music": null,
+      "fulltext": true,
       "ready": true
     },
     {
