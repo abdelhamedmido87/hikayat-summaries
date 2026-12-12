@@ -10,7 +10,7 @@
   "اجتماعي",
   "تاريخي"
  ],
- "updated": "2026-12-09",
+ "updated": "2026-12-12",
  "books": [
   {
    "id": "crime",
@@ -1822,7 +1822,9 @@
    "seriesTitle": null,
    "part": null,
    "music": null,
-   "ready": true
+   "ready": true,
+   "fulltext": true,
+   "fulltextLabel": "ترجمة كاملة من الأصل الإنجليزي"
   },
   {
    "id": "peregoriot",
