@@ -338,8 +338,8 @@ async function ftOpen(){
     const r=await fetch('data/fulltext/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});
     if(!r.ok){ sec.hidden=true; return; }
     FT.data=await r.json();
-    const t=document.getElementById('ftTitle');
-    if(t) t.textContent=FT.data.label||'النص الكامل';
+    const ftTitleEl=document.getElementById('ftTitle');
+    if(ftTitleEl) ftTitleEl.textContent=FT.data.label||'النص الكامل';
     if(FT.data.note){
       let n=document.getElementById('ftNote');
       if(!n){ n=document.createElement('div'); n.id='ftNote'; n.style.cssText='margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#fff3cd;color:#5a4300;font-weight:700;line-height:1.8;border:1px solid #f0d48a'; sec.insertBefore(n, sec.firstChild); }
