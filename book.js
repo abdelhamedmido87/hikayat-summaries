@@ -333,7 +333,7 @@ async function ftOpen(){
   const sec=document.getElementById('fullReader'); if(!sec) return;
   sec.hidden=false;
   if(!FT.data){
-    const id=(window.BOOK_ID||'').trim();
+    const id=(window.BOOK_ID||new URLSearchParams(location.search).get('id')||'').trim();
     FT.key='ft:'+id;
     const r=await fetch('data/fulltext/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});
     if(!r.ok){ sec.hidden=true; return; }
