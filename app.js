@@ -114,7 +114,7 @@ function cardHTML(b, i){
   const ready = !!(b.ready || b.paragraphs?.length);
   const href = ready ? `${encodeURIComponent(b.id)}.html` : '';
   const off = localStorage.getItem('dl:' + b.id) ? '<span class="badge off">محفوظ</span>' : '';
-  const badge = (b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '') + off;
+  const badge = (b.audio ? '<span class="badge live">صوت</span>' : ready ? '<span class="badge">نص</span>' : '') + (b.fulltextEdited ? '<span class="badge">نسخة محرّرة</span>' : '') + off;
   const nw = isNew(b) ? '<span class="badge new">جديد</span>' : '';
   const f = getSet('favs').has(b.id), l = getSet('laters').has(b.id);
   const eager = i < 4;

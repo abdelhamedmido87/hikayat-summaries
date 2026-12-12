@@ -164,7 +164,8 @@ async function load() {
     }, 2500);
   }
   const ftb=document.getElementById('ftOpen');
-  if(ftb){ if(book.fulltext){ ftb.hidden=false; ftb.addEventListener('click',ftOpen); } else { ftb.hidden=true; } }
+  if(ftb){ if(book.fulltext){ ftb.hidden=false; if(book.fulltextEdited) ftb.textContent='اقرأ النسخة المحرّرة'; ftb.addEventListener('click',ftOpen); } else { ftb.hidden=true; } }
+  if(book.fulltextEdited){ const ap=document.getElementById('audioPending'); if(ap) ap.textContent='الصوت لسه بيتسجل — النسخة المحرّرة تحت تقدر تقرا منها دلوقتي.'; }
   $('#credits').innerHTML = `<b>المصادر والحقوق:</b> ${book.credits || ''} — <a href="sources.html">كل المصادر</a> · <a href="about.html">عن المصمم</a>`;
   setupAudio();
 }
@@ -338,8 +339,8 @@ async function ftOpen(){
     const r=await fetch('data/fulltext/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});
     if(!r.ok){ sec.hidden=true; return; }
     FT.data=await r.json();
-    const ftTitleEl=document.getElementById('ftTitle');
-    if(ftTitleEl) ftTitleEl.textContent=FT.data.label||'النص الكامل';
+    const ftHead=(document.getElementById('ftTitle')||sec.querySelector('h2'));
+    if(ftHead) ftHead.textContent=FT.data.label||book.fulltextLabel||'النص الكامل';
     if(FT.data.note){
       let n=document.getElementById('ftNote');
       if(!n){ n=document.createElement('div'); n.id='ftNote'; n.style.cssText='margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#fff3cd;color:#5a4300;font-weight:700;line-height:1.8;border:1px solid #f0d48a'; sec.insertBefore(n, sec.firstChild); }
