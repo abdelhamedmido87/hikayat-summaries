@@ -1794,7 +1794,9 @@
    "seriesTitle": null,
    "part": null,
    "music": null,
-   "ready": true
+   "ready": true,
+   "fulltext": true,
+   "fulltextLabel": "ترجمة كاملة من الأصل الإنجليزي"
   },
   {
    "id": "huckfinn",
