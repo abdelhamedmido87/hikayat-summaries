@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdelhamedmido87.github.io/hikayat-summaries/sitemap.xml

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حكايات المنارة — ملخصات صوتية لـ١٠٠ رواية عالمية بالعربي</title>
+<meta name="description" content="حكايات المنارة: ملخصات صوتية ومكتوبة لـ١٠٠ رواية عالمية وعربية قديمة، بمصري مبسّط. كل ملخص في حوالي ٨ دقايق، تسمعه والشاشة مقفولة وتحمّله وتسمعه من غير نت، ومعاه بطاقة المؤلف وسنة النشر. مجاني ومن غير تسجيل.">
+<meta name="theme-color" content="#0a1019">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ملخصات المنارة">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/amiri-700.woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=35">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "حكايات المنارة", "url": "https://abdelhamedmido87.github.io/hikayat-summaries/", "inLanguage": "ar", "description": "ملخصات صوتية للروايات الكلاسيكية بالمصري — كل رواية في حوالي ٧ دقايق."}, {"@type": "Organization", "name": "حكايات المنارة", "url": "https://abdelhamedmido87.github.io/hikayat-summaries/", "logo": "https://abdelhamedmido87.github.io/hikayat-summaries/icons/icon-512.png"}]}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BM64NJCX6S');(function(){function l(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-BM64NJCX6S';document.head.appendChild(s);}if(window.requestIdleCallback){requestIdleCallback(l,{timeout:2500});}else{setTimeout(l,1200);}})();</script>
+<script defer src="hikayat-analytics.js?v=1"></script>
+</head>
+<body>
+<div class="readbar" id="readbar"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="حكايات المنارة">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cf7d"/><stop offset="1" stop-color="#e3b04b"/></linearGradient></defs>
+        <path d="M32 4 56 16v6L32 10 8 22v-6z" fill="url(#g1)" opacity=".35"/>
+        <path d="M26 18h12l-2 6h-8z" fill="url(#g1)"/>
+        <path d="M27 26h10l3 26H24z" fill="#f4efe6" opacity=".92"/>
+        <path d="M25.4 36h13.2l.9 8H24.5z" fill="#e3b04b"/>
+        <rect x="22" y="52" width="20" height="4" rx="2" fill="url(#g1)"/>
+        <path d="M10 60c4-3 8-3 12 0 4-3 8-3 12 0 4-3 8-3 12 0" stroke="#e3b04b" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <span>حكايات المنارة<small>ملخصات الروايات</small></span>
+    </a>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>روايات كاملة في <span>عشر دقايق</span></h1>
+    <p>ملخص صوتي لكل رواية مشهورة، بالعربي وبالمصري المبسط. تسمعها والشاشة مقفولة، وتحمّلها وتسمعها من غير نت.</p>
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="دوّر على رواية أو كاتب…" autocomplete="off" aria-label="بحث">
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="تصنيفات"><button class="chip" type="button" aria-pressed="true">الكل</button><button class="chip" type="button" aria-pressed="false">فلسفي</button><button class="chip" type="button" aria-pressed="false">رومانسي</button><button class="chip" type="button" aria-pressed="false">رعب</button><button class="chip" type="button" aria-pressed="false">بوليسي</button><button class="chip" type="button" aria-pressed="false">مغامرات</button><button class="chip" type="button" aria-pressed="false">خيال علمي</button><button class="chip" type="button" aria-pressed="false">عربي قديم</button><button class="chip" type="button" aria-pressed="false">تاريخي</button><button class="chip" type="button" aria-pressed="false">اجتماعي</button></div>
+    <a class="apk-btn" href="download.html">⬇️ حمّل التطبيق على أندرويد (APK)</a>
+    <p class="install-hint"><a href="download.html">📲 عايزه على شاشتك؟ خطوات التثبيت هنا</a></p>
+  </section>
+  <section id="about-brief" style="margin:30px 0 6px;border-top:1px solid rgba(214,176,92,.22);padding-top:22px">
+    <h2 style="font-size:24px;margin:0 0 10px">إيه اللي في حكايات المنارة؟</h2>
+    <p style="line-height:1.9;opacity:.9;margin:0 0 12px">حكايات المنارة مكتبة عربية للملخصات الصوتية لأشهر الروايات العالمية والعربية القديمة. كل رواية ليها ملخص مكتوب بأيدينا بمصري مبسّط، بيتقرا في حوالي ٨ دقايق، وملخص صوتي تقدر تسمعه والشاشة مقفولة.</p>
+    <p style="line-height:1.9;opacity:.9;margin:0 0 12px">المكتبة فيها ١٠٠ رواية مقسّمة على تسعة أقسام: فلسفي، رومانسي، رعب، بوليسي، مغامرات، خيال علمي، عربي قديم، تاريخي، واجتماعي. الملخصات مكتوبة من النص الأصلي، من غير حرق للنهاية، وكل رواية معاها بطاقة فيها المؤلف وسنة النشر وطول الملخص.</p>
+    <p style="line-height:1.9;opacity:.9;margin:0 0 12px">التطبيق شغال أوفلاين: تحمّل الملخص الصوتي وتسمعه من غير نت، وتحفظ مكانك وترجع تكمّل من نفس النقطة. وفيه كمان النص الكامل لعدد من الروايات اللي حقوقها انتهت، تقدر تقراها من الموقع نفسه.</p>
+    <p style="line-height:1.9;opacity:.9;margin:0">كل حاجة على الموقع مجانية، ومن غير تسجيل ولا حساب.</p>
+  </section>
+
+  <section id="start-here" style="margin:26px 0 6px">
+    <h2 style="font-size:22px;margin:0 0 10px">ابدأ من هنا</h2>
+    <ul style="line-height:2;margin:0;padding-inline-start:22px">
+      <li><a href="library.html">كل الروايات — فهرس الـ١٠٠ رواية بالأغلفة والأقسام</a></li>
+      <li><a href="about.html">عن المشروع ومين بيكتب الملخصات</a></li>
+      <li><a href="sources.html">المصادر والحقوق — كل رواية ومنين جاية</a></li>
+      <li><a href="download.html">تحميل التطبيق على أندرويد وخطوات التثبيت</a></li>
+      <li><a href="credits.html">إسناد الموسيقى</a></li>
+    </ul>
+  </section>
+
+  <section id="popular" style="margin:26px 0 6px">
+    <h2 style="font-size:22px;margin:0 0 10px">روايات مشهورة تبدأ بيها</h2>
+    <ul style="line-height:2;margin:0;padding-inline-start:22px;columns:2;column-gap:28px">
+      <li><a href="crime.html">الجريمة والعقاب</a></li>
+      <li><a href="karamazov.html">الإخوة كارامازوف</a></li>
+      <li><a href="anna.html">أنا كارينينا</a></li>
+      <li><a href="montecristo.html">الكونت دي مونت كريستو</a></li>
+      <li><a href="mobydick.html">موبي ديك</a></li>
+      <li><a href="janeeyre.html">جين إير</a></li>
+      <li><a href="wuthering.html">مرتفعات ويذرينج</a></li>
+      <li><a href="dracula.html">دراكولا</a></li>
+      <li><a href="frankenstein.html">فرانكنشتاين</a></li>
+      <li><a href="sherlock.html">شيرلوك هولمز: دراسة في اللون القرمزي</a></li>
+      <li><a href="treasure.html">جزيرة الكنز</a></li>
+      <li><a href="crusoe.html">روبنسون كروزو</a></li>
+      <li><a href="gulliver.html">رحلات جاليفر</a></li>
+      <li><a href="alice.html">أليس في بلاد العجائب</a></li>
+      <li><a href="aroundworld.html">حول العالم في ٨٠ يوم</a></li>
+      <li><a href="nights.html">ألف ليلة وليلة</a></li>
+      <li><a href="kalila.html">كليلة ودمنة</a></li>
+      <li><a href="sindbad.html">السندباد</a></li>
+      <li><a href="warpeace.html">الحرب والسلام</a></li>
+      <li><a href="miserables.html">البؤساء</a></li>
+    </ul>
+  </section>
+
+  <section class="new-section" id="newSection">
+    <h2>الجديد</h2>
+    <div class="new-row" id="newRow"></div>
+  </section>
+  <section class="new-section" id="mySection" hidden>
+    <div class="my-head">
+      <h2>قائمتك</h2>
+      <div class="mytabs">
+        <button class="chip" type="button" data-list="favs" aria-pressed="true">المفضلة</button>
+        <button class="chip" type="button" data-list="laters" aria-pressed="false">هسمعها بعدين</button>
+      </div>
+    </div>
+    <div class="new-row" id="myRow"></div>
+  </section>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>تطبيق ملخصات الروايات — حكايات المنارة. ملخصات مكتوبة بأيدينا لروايات ملك عام.</span>
+    <span><a href="about.html">عن المصمم</a> · <a href="library.html">كل الروايات</a>
+<a href="sources.html">المصادر والحقوق</a> · <a href="credits.html">إسناد الموسيقى</a></span>
+  </div>
+</footer>
+<script src="app.js?v=34"></script>
+</body>
+</html>
