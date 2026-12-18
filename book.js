@@ -175,8 +175,10 @@ async function load() {
 
 async function cacheHas(url) {
   if (!('caches' in window)) return false;
-  const c = await caches.open(AUDIO_CACHE);
-  return !!(await c.match(url));
+  try {
+    const c = await caches.open(AUDIO_CACHE);
+    return !!(await c.match(url, { ignoreVary: true }));
+  } catch (e) { return false; }
 }
 
 async function setupAudio() {
