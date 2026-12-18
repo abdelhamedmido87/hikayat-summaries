@@ -215,8 +215,21 @@ async function setupAudio() {
   window.addEventListener('pagehide', () => { if (audio.currentTime > 5) localStorage.setItem(posKey, String(Math.floor(audio.currentTime))); });
 
   const markKey = 'dl:' + book.id;
+  let blobUrl = null;
+  /* شغّل من النسخة المحفوظة نفسها: بلوب محلي، مش محتاج نت ولا range request */
+  const useCachedCopy = async () => {
+    try {
+      const c = await caches.open(AUDIO_CACHE);
+      const hit = await c.match(book.audio, { ignoreVary: true });
+      if (!hit) return false;
+      const url = URL.createObjectURL(await hit.blob());
+      blobUrl = url; audio.src = url; audio.load();
+      return true;
+    } catch (e) { return false; }
+  };
   const saved = await cacheHas(book.audio);
-  if (saved) { localStorage.setItem(markKey, '1'); $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on'); }
+  if (saved) { localStorage.setItem(markKey, '1'); $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on'); await useCachedCopy(); }
+  audio.addEventListener('error', () => { if (blobUrl && navigator.onLine) { blobUrl = null; audio.src = book.audio; audio.load(); } });
 
   dl.addEventListener('click', async () => {
     if (await cacheHas(book.audio)) { $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on'); return; }
@@ -232,6 +245,7 @@ async function setupAudio() {
       }
       localStorage.setItem(markKey, '1');
       $('#dlLabel').textContent = 'الرواية متاحة أوفلاين ✓'; dl.classList.add('on');
+      await useCachedCopy();
     } catch (e) { $('#dlLabel').textContent = 'التحميل فشل — جرّب تاني'; }
   });
 

@@ -1,7 +1,32 @@
-const V = 'hikayat-v213';
-const SHELL = ['./', './index.html', './book.html', './app.css', './app.css?v=35', './app.js', './app.js?v=34', './book.js', './book.js?v=47', './hikayat-analytics.js?v=1', './manifest.webmanifest',
+const V = 'hikayat-v214';
+const SHELL = ['./', './index.html', './book.html', './app.css', './app.css?v=35', './app.js', './app.js?v=34', './book.js', './book.js?v=47', './book.js?v=48', './book.js?v=49', './hikayat-analytics.js?v=1', './manifest.webmanifest',
   './data/books.json', './sources.html', './about.html', './img/designer.webp', './fonts/cairo-400.woff2', './fonts/amiri-700.woff2',
   './icons/icon-192.png', './icons/icon-512.png'];
+
+// serve a byte range out of a cached full response (audio elements always ask with Range,
+// and iOS/Safari refuses to play unless it gets a real 206 back)
+async function rangeHit(req, hit) {
+  const buf = await hit.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+  let start = 0, end = size - 1;
+  if (m) {
+    if (m[1] === '') { const n = parseInt(m[2] || '0', 10); start = Math.max(0, size - n); }
+    else { start = parseInt(m[1], 10); end = m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1; }
+  }
+  if (!isFinite(start) || !isFinite(end) || start > end || start >= size) {
+    return new Response(null, { status: 416, statusText: 'Range Not Satisfiable', headers: { 'Content-Range': 'bytes */' + size } });
+  }
+  const body = buf.slice(start, end + 1);
+  return new Response(body, { status: 206, statusText: 'Partial Content', headers: {
+    'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg',
+    'Content-Length': String(body.byteLength),
+    'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'no-store',
+    'X-SW-Range': 'cache'
+  }});
+}
 
 // network with a hard timeout: never let a slow/hung request block the page
 function netFirst(req, ms, name) {
@@ -28,11 +53,15 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  // audio: Range requests (streaming/seeking) go straight to the browser — never buffered here.
-  // Only a plain full request can be served from (or put into) the offline audio cache.
+  // audio: if the file is in the offline cache, answer BOTH plain and Range requests from it
+  // (a range request gets a real 206 sliced out of the cached bytes). Only when it is not cached
+  // do we step aside and let the browser talk to the network.
   if (url.pathname.includes('/audio/')) {
-    if (req.headers.get('range')) return;
-    e.respondWith(cached(req).then(hit => hit || fetch(req)).then(r => r || Response.error()).catch(() => Response.error()));
+    e.respondWith((async () => {
+      const hit = await caches.match(req, { ignoreVary: true }).catch(() => null);
+      if (hit) return req.headers.get('range') ? await rangeHit(req, hit) : hit;
+      try { return await fetch(req); } catch (err) { return Response.error(); }
+    })());
     return;
   }
   // data: network-first with timeout, fall back to cache
