@@ -487,8 +487,8 @@ try{
   if(!document.querySelector('.xlink-tech')){
     const f=document.createElement('div');
     f.className='xlink-tech';
-    f.style.cssText='max-width:640px;margin:26px auto 10px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);font-size:14px;line-height:1.75;text-align:center;color:#cbd5e1';
-    f.innerHTML='بتدوّر على موبايل أو لابتوب؟ موقعنا التاني بيقارن المواصفات بالعربي من غير أسعار: <a href="https://abdelhamedmido87.github.io/" style="color:#e0b96a;font-weight:700;text-decoration:none">تك بالجنيه</a>';
+    f.style.cssText='max-width:640px;margin:26px auto 10px;padding:13px 16px;border-radius:14px;border:1px solid rgba(128,128,128,.35);font-size:14px;line-height:1.75;text-align:center;color:inherit;opacity:.92';
+    f.innerHTML='بتدوّر على موبايل أو لابتوب؟ موقعنا التاني بيقارن المواصفات بالعربي من غير أسعار: <a href="https://abdelhamedmido87.github.io/" style="color:inherit;font-weight:700;text-decoration:underline">تك بالجنيه</a>';
     document.body.appendChild(f);
   }
 }catch(e){}
