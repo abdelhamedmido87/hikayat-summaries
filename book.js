@@ -482,13 +482,30 @@ load().then(()=>{
   try{ if(new URLSearchParams(location.search).get('read')==='1' && book && book.fulltext) ftOpen(); }catch(e){}
 });
 
-// cross-link to the tech site (added 21 Dec 2026)
+// cross-link to the tech site (added 21 Dec 2026, restyled same day for contrast)
 try{
   if(!document.querySelector('.xlink-tech')){
+    if(!document.getElementById('xlink-tech-css')){
+      const st=document.createElement('style'); st.id='xlink-tech-css';
+      st.textContent=[
+        '.xlink-tech{max-width:640px;margin:28px auto 14px;padding:16px 18px;border-radius:16px;',
+        'border:1px solid #d8cfbb;background:#fdf6e6;text-align:center;font-size:15px;line-height:1.85;color:#1f1f1f}',
+        '.xlink-tech p{margin:0 0 12px;color:#1f1f1f}',
+        '.xlink-tech a.xlink-btn{display:inline-block;padding:11px 24px;border-radius:999px;background:#c8880c;',
+        'color:#ffffff !important;font-weight:800;text-decoration:none;font-size:16px;line-height:1.2}',
+        'html[data-theme="dark"] .xlink-tech{border-color:#3d3a33;background:#221f1a;color:#f4f1e8}',
+        'html[data-theme="dark"] .xlink-tech p{color:#f4f1e8}',
+        'html[data-theme="dark"] .xlink-tech a.xlink-btn{background:#f0b429;color:#1b1b1b !important}',
+        '@media (prefers-color-scheme: dark){',
+        'html:not([data-theme="light"]) .xlink-tech{border-color:#3d3a33;background:#221f1a;color:#f4f1e8}',
+        'html:not([data-theme="light"]) .xlink-tech p{color:#f4f1e8}',
+        'html:not([data-theme="light"]) .xlink-tech a.xlink-btn{background:#f0b429;color:#1b1b1b !important}}'
+      ].join('');
+      document.head.appendChild(st);
+    }
     const f=document.createElement('div');
     f.className='xlink-tech';
-    f.style.cssText='max-width:640px;margin:26px auto 10px;padding:13px 16px;border-radius:14px;border:1px solid rgba(128,128,128,.35);font-size:14px;line-height:1.75;text-align:center;color:inherit;opacity:.92';
-    f.innerHTML='بتدوّر على موبايل أو لابتوب؟ موقعنا التاني بيقارن المواصفات بالعربي من غير أسعار: <a href="https://abdelhamedmido87.github.io/" style="color:inherit;font-weight:700;text-decoration:underline">تك بالجنيه</a>';
+    f.innerHTML='<p>بتدوّر على موبايل أو لابتوب؟ موقعنا التاني «تك بالجنيه» بيقارن المواصفات بالعربي من غير أسعار.</p><a class="xlink-btn" href="https://abdelhamedmido87.github.io/">شوف المقارنات على تك بالجنيه</a>';
     document.body.appendChild(f);
   }
 }catch(e){}
