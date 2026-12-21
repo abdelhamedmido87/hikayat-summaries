@@ -481,3 +481,14 @@ load().then(()=>{
   // deep link: ?read=1 opens the full-text reader straight away
   try{ if(new URLSearchParams(location.search).get('read')==='1' && book && book.fulltext) ftOpen(); }catch(e){}
 });
+
+// cross-link to the tech site (added 21 Dec 2026)
+try{
+  if(!document.querySelector('.xlink-tech')){
+    const f=document.createElement('div');
+    f.className='xlink-tech';
+    f.style.cssText='max-width:640px;margin:26px auto 10px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);font-size:14px;line-height:1.75;text-align:center;color:#cbd5e1';
+    f.innerHTML='بتدوّر على موبايل أو لابتوب؟ موقعنا التاني بيقارن المواصفات بالعربي من غير أسعار: <a href="https://abdelhamedmido87.github.io/" style="color:#e0b96a;font-weight:700;text-decoration:none">تك بالجنيه</a>';
+    document.body.appendChild(f);
+  }
+}catch(e){}
