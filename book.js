@@ -492,7 +492,7 @@ try{
         'border:1px solid #d8cfbb;background:#fdf6e6;text-align:center;font-size:15px;line-height:1.85;color:#1f1f1f}',
         '.xlink-tech p{margin:0 0 12px;color:#1f1f1f}',
         '.xlink-tech a.xlink-btn{display:inline-block;padding:11px 24px;border-radius:999px;background:#c8880c;',
-        'color:#ffffff !important;font-weight:800;text-decoration:none;font-size:16px;line-height:1.2}',
+        'color:#1b1b1b !important;font-weight:800;text-decoration:none;font-size:16px;line-height:1.2}',
         'html[data-theme="dark"] .xlink-tech{border-color:#3d3a33;background:#221f1a;color:#f4f1e8}',
         'html[data-theme="dark"] .xlink-tech p{color:#f4f1e8}',
         'html[data-theme="dark"] .xlink-tech a.xlink-btn{background:#f0b429;color:#1b1b1b !important}',
